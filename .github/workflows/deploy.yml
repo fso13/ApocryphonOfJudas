@@ -27,14 +27,16 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Prepare site
+        run: |
+          mkdir -p _site
+          cp index.html styles.css script.js _site/
+          cp -r fonts _site/
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: |
-            index.html
-            styles.css
-            script.js
-            fonts
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment
